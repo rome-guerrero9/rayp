@@ -24,8 +24,22 @@ On every run it:
 | Contract          | Address                                                              |
 | ----------------- | -------------------------------------------------------------------- |
 | RegimeDampener    | `0x596281184591df85cee239c7251c836c3efb620d`                         |
-| OracleAggregator  | `0x4dedaeab1063ec4867dcd6902b4e5d7298fb0b9f`                         |
+| OracleAggregator  | `0xb3d2cae8bb8288ee0f71176b8517c3c1d75a514f`                         |
 | RAYPVault         | `0x8739d8101e8f9cebe5d62a075b132ebd12a0b4d5`                         |
+
+The OracleAggregator above is the one deployed by `script/DeployOracleFix.s.sol`
+(it reads `MockPythChainlinkMirror`). The original April aggregator
+(`0x4dedaeab1063ec4867dcd6902b4e5d7298fb0b9f`) reverts
+`VolOutOfRange(3000e18)` on every call, which is why every post before the fix
+said "Oracle snapshot unavailable". The new address is deployer `0x9F4B…f815`'s
+CREATE address at nonce 19, so the fix script must be that deployer's next
+broadcast; if it lands elsewhere, update `ADDRESSES.oracleAggregator` in
+`src/contracts.ts` to the address the script logs.
+
+On Sepolia only the ETH price is live (mirrored from Chainlink ETH/USD).
+Volatility (50%) and funding (0.01%) come from fixed testnet mocks, and the
+regime stays at the dampener's initial value until something calls
+`RegimeDampener.pushRegime()`.
 
 ## Local development
 
