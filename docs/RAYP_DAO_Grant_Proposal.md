@@ -6,6 +6,16 @@
 
 ---
 
+**Applicant**: Warrior AI Automations
+**Contact**: warriorai@proton.me
+**Category**: DeFi Protocol / Yield Infrastructure
+**Grant request**: 200,000 ARB (Arbitrum LTIPP) + 500,000 OP (Optimism Retro Funding)
+**Grant recipient (Safe multisig)**: `0xa7a8Eb8FF9dD7481b62BC6900F4e331BacBe638d` (Arbitrum One, 2-of-3; owners and threshold verified on-chain — see `docs/MULTISIG.md`)
+**GitHub (protocol)**: https://github.com/rome-guerrero9/rayp
+**GitHub (backtest)**: https://github.com/rome-guerrero9/rayp-backtest
+
+---
+
 ## 1. Executive Summary
 
 RAYP is a decentralised ERC-4626 vault protocol on Arbitrum that autonomously detects prevailing market regimes -- bull, bear, crisis, or neutral -- and routes LP capital into the optimal yield strategy for each state. No human intervention is required. An on-chain regime classifier reads Chainlink and Pyth oracle feeds, derives a consensus market label each epoch, and triggers vault rebalances via a permissionless keeper network.
@@ -291,6 +301,7 @@ All contracts are available for committee review on GitHub:
 
 - **Protocol repository**: [github.com/rome-guerrero9/rayp](https://github.com/rome-guerrero9/rayp)
 - **Backtest repository**: [github.com/rome-guerrero9/rayp-backtest](https://github.com/rome-guerrero9/rayp-backtest)
+- **Research post** (methodology + results): https://paragraph.com/@0x05fd5259cdd72d3f946e1d82a36ab4ea1a0c14f1-caf4/we-back-tested-a-regime-adaptive-vault-against-43849-hours-of-eth-data-it-detected-every-major-crash
 
 Key contracts:
 - `RAYPVault.sol` -- ERC-4626 vault with regime-based strategy routing
