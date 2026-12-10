@@ -4,6 +4,8 @@
 
 > **UNAUDITED — Do not deposit real funds. This protocol has not been audited. Use at your own risk. An audit via Code4rena is planned before mainnet deployment.**
 
+**Current status, open work, and deployment records:** [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) is the canonical source of truth for where this project stands. Start there.
+
 ## What is RAYP?
 
 RAYP is an on-chain fund manager for Arbitrum. Depositors put ETH in and get shares. Every hour, the market gets read by two independent oracles, cross-checked, then passed to a classifier that waits for three identical readings before declaring a market regime. When a regime change is confirmed, an authorized keeper triggers the vault to move all assets from the old strategy to the new one.
@@ -80,6 +82,20 @@ This codebase is **unaudited**. Known considerations:
 - Stale Chainlink feeds revert (not return 0) to prevent vault mispricing
 - Health check auto-triggers EMERGENCY_EXIT after 2 consecutive failures
 - Circuit breaker pauses vault if share price drops >5% during rebalance
+
+## Documentation
+
+All project docs live under [`docs/`](docs/):
+
+- [`PROJECT_STATUS.md`](docs/PROJECT_STATUS.md) — canonical status, open items, next actions
+- [`SEPOLIA_DEPLOYMENT.md`](docs/SEPOLIA_DEPLOYMENT.md) — testnet deployment record and addresses
+- [`MULTISIG.md`](docs/MULTISIG.md) — Gnosis Safe owners and threshold
+- [`AUDIT_SCOPE.md`](docs/AUDIT_SCOPE.md) — scope and key areas for external audit
+- [`AUDIT_COVER_EMAIL.md`](docs/AUDIT_COVER_EMAIL.md) — audit firm outreach draft
+- [`ARBITRUM_FORUM_POST.md`](docs/ARBITRUM_FORUM_POST.md) — LTIPP grant application draft
+- [`RAYP_DAO_Grant_Proposal.md`](docs/RAYP_DAO_Grant_Proposal.md) — DAO grant proposal
+- [`MIRROR_POST.md`](docs/MIRROR_POST.md) — public research post
+- [`SESSION_PLAYBOOK.md`](docs/SESSION_PLAYBOOK.md) — cross-session hand-off ritual
 
 ## License
 
