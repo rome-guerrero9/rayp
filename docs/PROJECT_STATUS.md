@@ -2,7 +2,9 @@
 
 **Canonical state of record.** Read this at the start of every session, edit at the end of every milestone. Anything not in this file (or another committed doc it links to) does not exist as far as this project is concerned.
 
-Last updated: 2026-06-16 — multisig verified on-chain (2-of-3); third recovery owner added.
+Last updated: 2026-12-10 — PR #1 cleanup pass (numbering fix, cross-ref updates, grant proposal applicant header, README pointer). No on-chain or submission milestones in this pass.
+
+> **Gap flag:** no project-level activity recorded between 2026-06-16 and 2026-12-10 (about 6 months). The only commits on master in that window are daily bot cron state updates. If real work happened off-record in that window, add a Recent activity entry for it below; otherwise assume the project paused.
 
 ---
 
@@ -79,21 +81,22 @@ In rough dependency order. Mirror substantive ones as GitHub Issues so they surv
 
 ### Pre-mainnet sequence
 
-4. **Verify all 8 production contracts on Arbiscan Sepolia.** `forge verify-contract` per contract. Required before submitting the audit (auditors expect source-verified targets).
-5. **Publish the LTIPP forum post.** `ARBITRUM_FORUM_POST.md` is ready. Once posted, record the forum URL here and in the grant proposal §11.
-6. **Submit the Arbitrum DAO grant proposal.** `RAYP_DAO_Grant_Proposal.md` §8.1 (200K ARB). Recipient address is the Safe — gated on item #1 above.
-7. **Submit the Optimism Retro Funding application.** Same proposal §8.2 (500K OP). Gated on confirming the current Retro Funding round is open and the eligibility criteria for the proposal language.
-8. **Complete the Code4rena audit.** Submission → contest → C/H remediation → re-test. Tracked weeks 3-6 in the grant proposal milestone schedule.
-9. **Set up Immunefi bug bounty.** Referenced in the risk disclosure of both forum post and grant proposal. Need a concrete tier (size, scope, payouts) before mainnet.
-10. **Mainnet deploy.** Blocked on items #1, #4, #8. Deploy script must grant all admin roles to the verified Safe in the same broadcast — no post-deploy ownership transfer.
-11. **Bootstrap the keeper network.** Five-plus independent keepers within 30 days of mainnet (per grant proposal §7). Distribute the 50K ARB keeper-incentive allocation per the budget.
-12. **Seed TVL phase.** $5M cap, whitelisted depositors, 90-day duration (per grant proposal §6, weeks 8-10). Not started.
-13. **Public launch + regime signal API.** Final milestone in the grant timeline. Includes the public dashboard and SDK referenced in the public-goods allocation.
+3. **Verify all 8 production contracts on Arbiscan Sepolia.** `forge verify-contract` per contract. Strongly expected for public transparency — committee reviewers, auditors, and depositors inspect contracts through the explorer. Not technically gating audit submission (firms audit from repo source), but a visible signal of maturity.
+4. **Publish the LTIPP forum post.** `ARBITRUM_FORUM_POST.md` is ready. Once posted, record the forum URL here and in the grant proposal §11.
+5. **Submit the Arbitrum DAO grant proposal.** `RAYP_DAO_Grant_Proposal.md` §8.1 (200K ARB). Recipient address is the Safe (now verified — see `MULTISIG.md`).
+6. **Submit the Optimism Retro Funding application.** Same proposal §8.2 (500K OP). Gated on confirming the current Retro Funding round is open and the eligibility criteria for the proposal language.
+7. **Complete the Code4rena audit.** Submission → contest → C/H remediation → re-test. Tracked weeks 3-6 in the grant proposal milestone schedule. Upstream prerequisite: item #1 resolved so we know whether a 2026-04-20 submission is already in flight.
+8. **Set up Immunefi bug bounty.** Referenced in the risk disclosure of both forum post and grant proposal. Need a concrete tier (size, scope, payouts) before mainnet.
+9. **Mainnet deploy.** Hard-blocked on item #7 (audit completed, C/H findings merged). Deploy script must grant all admin roles to the verified Safe in the same broadcast — no post-deploy ownership transfer.
+10. **Bootstrap the keeper network.** Five-plus independent keepers within 30 days of mainnet (per grant proposal §7). Distribute the 50K ARB keeper-incentive allocation per the budget.
+11. **Seed TVL phase.** $5M cap, whitelisted depositors, 90-day duration (per grant proposal §6, weeks 8-10). Not started.
+12. **Public launch + regime signal API.** Final milestone in the grant timeline. Includes the public dashboard and SDK referenced in the public-goods allocation.
 
 ---
 
 ## Recent activity (newest first)
 
+- 2026-12-10 — PR #1 cleanup pass. Fixed open-work-items numbering (was `1, 2, 4, 5, ..., 13`, now `1–12`), corrected stale cross-references in the mainnet item, added applicant header + Paragraph research-post URL to the grant proposal, added `docs/` pointer to `README.md`, clarified that Arbiscan Sepolia verification is for public transparency rather than an audit-firm prerequisite. No on-chain action.
 - 2026-06-16 — Arbitrum One Safe verified on-chain as 2-of-3. Pre-verification state was 2-of-2; added `0x6aeDf63D…bb50` as a third recovery owner via Safe UI before flipping the doc to verified. Owner set, threshold, and cast-call evidence now recorded in `MULTISIG.md`.
 - 2026-06-16 — Off-record drafts consolidated into `docs/` (forum post, audit scope, cover email, grant proposal, Sepolia deployment record). Four pre-submission fixes applied to grant proposal + forum post: deduped table, recast Week 1-2 milestone since Sepolia is already live, dropped contradictory USD audit estimate, renamed "RPGF Round 4" → "Optimism Retro Funding". PR #1 carries all of this.
 - 2026-04-17 — Arbitrum Sepolia deploy: 12 contracts (8 production + 4 mocks). Deployer EOA `0x9F4B…f815` holds admin / guardian / treasury roles on testnet.
